@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['pen']
+
+roboflow:
+  workspace: ashinis-workspace-rpkta
+  project: custom-pen-detection
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/ashinis-workspace-rpkta/custom-pen-detection/1

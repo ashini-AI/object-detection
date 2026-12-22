@@ -1,0 +1,29 @@
+import cv2
+import os
+
+video_path = r"C:\Users\Admin\Downloads\biscuit_video1.mp4.mp4"
+output_folder = r"C:\Users\Admin\Documents\cv\biscuit_frames"
+every_n = 20   # save 1 frame out of every 20
+
+print("File exists:", os.path.exists(video_path))
+
+os.makedirs(output_folder, exist_ok=True)
+
+cap = cv2.VideoCapture(video_path)
+if not cap.isOpened():
+    raise SystemExit("OpenCV cannot open this video (see note below)")
+
+count = 0
+saved = 0
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    if count % every_n == 0:
+        cv2.imwrite(os.path.join(output_folder, f"biscuit_{saved:04d}.jpg"), frame)
+        saved += 1
+    count += 1
+
+cap.release()
+print("Done. Saved", saved, "images to", output_folder)

@@ -1,0 +1,6 @@
+from ultralytics import YOLO
+
+model = YOLO("runs/detect/train-5/weights/best.pt")
+
+for r in model.predict(source=0, conf=0.5, show=True, stream=True):
+    pass
